@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or algorithm, please cite it as below."
+title: "KoalaBear^5 Full Alt-Basis Rank-9 FRI Dot-Product (AVX2)"
+type: software
+authors:
+  - name: "VerifyHash"
+    website: "https://verifyhash.com"
+version: "1.0.0"
+date-released: "2026-12-11"
+license: MIT
+repository-code: "https://github.com/verifyhash/koalabear5-rank9-fri"
+abstract: "Minimum-rank (rank 9) full alternative-basis evaluation-interpolation FRI dot-product for KoalaBear^5 (F_p[x]/(x^5 + x^2 - 1), p = 2130706433) using overflow-free additive 2-product delayed Montgomery reduction on AVX2. Bit-exact verified across all 25 basis monomials, N=1..257, and all-(p-1) corners, measuring 2.31x-2.80x over delayed schoolbook and 1.44x-2.21x over 13-mul alt-basis at N=1024..4096."
+keywords:
+  - KoalaBear
+  - ZK
+  - FRI
+  - extension field
+  - AVX2
+  - Montgomery reduction

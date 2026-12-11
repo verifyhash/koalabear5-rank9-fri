@@ -1,0 +1,22 @@
+{
+  "title": "KoalaBear^5 Full Alt-Basis Rank-9 FRI Dot-Product (AVX2)",
+  "upload_type": "software",
+  "description": "<p>Minimum-rank (bilinear rank 2d - 1 = 9) alternative-basis evaluation-interpolation schedule for degree-5 KoalaBear extension-field (F_p[x] / (x^5 + x^2 - 1), p = 127 * 2^24 + 1 = 2130706433) FRI dot-products / inner products on AVX2 (8-lane u32).</p><p>By accumulating entirely in the 9-point evaluation basis {0, +/-1, +/-2, +/-1/2, 4, inf} with a single hoisted structured interpolation (decode_w9) and overflow-free additive 2-product delayed Montgomery reduction (2(p-1)^2 + (2^32 - 1)p &lt; 2^64), the AVX2 kernel achieves 2.31x-2.80x speedup over delayed 25-mul schoolbook and 1.44x-2.21x speedup over 13-mul Montgomery alt-basis at N = 1024..4096 while remaining bit-exact across N = 1..257 and all-(p-1) corners.</p>",
+  "creators": [
+    {
+      "name": "VerifyHash"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "KoalaBear",
+    "zero-knowledge proofs",
+    "FRI",
+    "extension field arithmetic",
+    "Toom-Cook",
+    "bilinear rank",
+    "AVX2",
+    "Montgomery reduction"
+  ],
+  "version": "1.0.0"
+}
