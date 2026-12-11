@@ -9,11 +9,26 @@ version: "1.0.0"
 date-released: "2026-12-11"
 license: MIT
 repository-code: "https://github.com/verifyhash/koalabear5-rank9-fri"
-abstract: "Minimum-rank (rank 9) full alternative-basis evaluation-interpolation FRI dot-product for KoalaBear^5 (F_p[x]/(x^5 + x^2 - 1), p = 2130706433) using overflow-free additive 2-product delayed Montgomery reduction on AVX2. Bit-exact verified across all 25 basis monomials, N=1..257, and all-(p-1) corners, measuring 2.31x-2.80x over delayed schoolbook and 1.44x-2.21x over 13-mul alt-basis at N=1024..4096."
+abstract: "Rank-9 Toom-Cook / Winograd full alternative-basis evaluation-interpolation FRI dot-product for KoalaBear^5 (F_p[x]/(x^5 + x^2 - 1), p = 2130706433) using overflow-free additive 2-product delayed Montgomery reduction on AVX2. Bit-exact verified across all 25 basis monomials, 500 Python dot-products (N=1..64), and 11 AVX2 lengths N in {1,2,4,5,7,8,9,15,16,64,257} plus N=64 all-(p-1) corner. For pre-encoded alt-basis inputs (1.8x storage), measures 2.31x-2.80x over delayed schoolbook and 1.44x-2.21x over Montgomery (2005) 13-mul alt-basis at N=1024..4096."
 keywords:
   - KoalaBear
+  - Plonky3
   - ZK
   - FRI
   - extension field
+  - Toom-Cook
   - AVX2
   - Montgomery reduction
+references:
+  - type: article
+    title: "Five, Six, and Seven-Term Karatsuba-Like Formulae"
+    authors:
+      - family-names: "Montgomery"
+        given-names: "Peter L."
+    journal: "IEEE Transactions on Computers"
+    volume: 54
+    issue: 3
+    year: 2005
+  - type: software
+    title: "Plonky3"
+    url: "https://github.com/Plonky3/Plonky3"

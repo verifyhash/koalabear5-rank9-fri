@@ -1,7 +1,7 @@
 {
   "title": "KoalaBear^5 Full Alt-Basis Rank-9 FRI Dot-Product (AVX2)",
   "upload_type": "software",
-  "description": "<p>Minimum-rank (bilinear rank 2d - 1 = 9) alternative-basis evaluation-interpolation schedule for degree-5 KoalaBear extension-field (F_p[x] / (x^5 + x^2 - 1), p = 127 * 2^24 + 1 = 2130706433) FRI dot-products / inner products on AVX2 (8-lane u32).</p><p>By accumulating entirely in the 9-point evaluation basis {0, +/-1, +/-2, +/-1/2, 4, inf} with a single hoisted structured interpolation (decode_w9) and overflow-free additive 2-product delayed Montgomery reduction (2(p-1)^2 + (2^32 - 1)p &lt; 2^64), the AVX2 kernel achieves 2.31x-2.80x speedup over delayed 25-mul schoolbook and 1.44x-2.21x speedup over 13-mul Montgomery alt-basis at N = 1024..4096 while remaining bit-exact across N = 1..257 and all-(p-1) corners.</p>",
+  "description": "<p>Rank-9 (2d - 1 = 9) Toom-Cook / Winograd alternative-basis evaluation-interpolation schedule for degree-5 KoalaBear (Plonky3) extension-field (F_p[x] / (x^5 + x^2 - 1), p = 127 * 2^24 + 1 = 2130706433) FRI dot-products on AVX2 (8-lane u32).</p><p>Assuming operands are stored in the 9-slot evaluation basis {0, +/-1, +/-2, +/-1/2, 4, inf} (1.8x storage vs 2.6x for Montgomery 2005 13-mul alt-basis), with a single hoisted structured interpolation (decode_w9) and overflow-free additive 2-product delayed Montgomery reduction (2(p-1)^2 + (2^32 - 1)p = 18,231,134,243,713,449,983 &lt; 2^64), the pre-encoded AVX2 kernel measures 2.31x-2.80x over delayed 25-mul schoolbook and 1.44x-2.21x over 13-mul alt-basis at N = 1024..4096. An online encoding control (R9-Onl) is included for full comparison. Bit-exact verified across 11 lengths N in {1,2,4,5,7,8,9,15,16,64,257} + all-(p-1) corner at N = 64 in C++, and across all 25 basis monomials + 500 dot-products (N = 1..64) in Python.</p>",
   "creators": [
     {
       "name": "VerifyHash"
@@ -10,6 +10,7 @@
   "license": "MIT",
   "keywords": [
     "KoalaBear",
+    "Plonky3",
     "zero-knowledge proofs",
     "FRI",
     "extension field arithmetic",

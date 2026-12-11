@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Independent Pure-Python Algebraic & Concrete Verifier for VerifyHash:
+Independent Pure-Python Algebraic & Concrete Verifier for VerifyHash 014:
 KoalaBear^5 (F_p[x] / (x^5 + x^2 - 1), P = 127 * 2^24 + 1 = 2130706433)
 Full Alt-Basis Rank-9 (2n-1 = 9) Evaluation-Interpolation FRI Dot-Product.
 """
